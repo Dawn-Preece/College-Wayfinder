@@ -57,6 +57,7 @@ async function loadLocations() {
     let buses = locs.buses;
     let cafes = locs.cafes;
     let shops = locs.shops;
+    let green = locs.green;
 
     for (let i = 0; i < buses.length; i++) {
         busMarkers.push(
@@ -80,6 +81,12 @@ async function loadLocations() {
                 cafes[i][0], {icon: cafeIcon}
             ).bindPopup(cafes[i][1]).addTo(map)
         );
+    }
+
+    for (let i=0; i < green.length; i++) {
+        new Polygon(
+            green[i][0], {color: "green"}
+        ).bindPopup(green[i][1]).addTo(map)
     }
 }
 
