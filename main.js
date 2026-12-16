@@ -21,33 +21,77 @@ const college = new Polygon([
 
 const popup = new Popup();
 
-const testIcon = new Icon({
+const busIcon = new Icon({
     iconUrl: 'icons/bus_icon.png',
     iconSize: [19, 19],
     iconAnchor: [10, 10]
 });
 
+const shopIcon = new Icon({
+    iconUrl: 'icons/shop_icon.png',
+    iconSize: [19, 19],
+    iconAnchor: [10, 10]
+});
+
+const cafeIcon = new Icon({
+    iconUrl: 'icons/cafe_icon.png',
+    iconSize: [19, 19],
+    iconAnchor: [10, 10]
+});
+
 const busMarkers = [
-    new Marker([51.456636, -2.593548], {icon: testIcon}).addTo(map)
+    new Marker([51.456636, -2.593548], {icon: busIcon}).addTo(map)
+];
+
+const shopMarkers = [
+    new Marker([51.457159, -2.591314], {icon: shopIcon}).addTo(map),
+    new Marker([51.456876, -2.591473], {icon: shopIcon}).addTo(map),
+    new Marker([51.455381, -2.592198], {icon: shopIcon}).addTo(map)
+];
+
+const cafeMarkers = [
+    new Marker([51.456971, -2.591168], {icon: cafeIcon}).addTo(map)
 ];
 
 let busState = 1;
+let shopState = 1;
+let cafeState = 1;
 
 function toggleBuses() {
     if (busState == 1) {
         busState = 0;
-        for (let i = 0; i < busMarkers.length; i++) {
-            busMarkers[i].setOpacity(0);
-        }
     } else {
         busState = 1;
-        for (let i = 0; i < busMarkers.length; i++) {
-            busMarkers[i].setOpacity(1);
-        }
+    }
+    for (let i = 0; i < busMarkers.length; i++) {
+        busMarkers[i].setOpacity(busState)
     }
 }
 
-document.getElementById("toggle_buses").addEventListener("click", toggleBuses)
+function toggleShops() {
+    if (shopState == 1) {
+        shopState = 0;
+    } else {
+        shopState = 1;
+    }
+    for (let i = 0; i < shopMarkers.length; i++) {
+        shopMarkers[i].setOpacity(shopState)
+    }
+}
+
+function toggleCafes() {
+    if (cafeState == 1) {
+        cafeState = 0;
+    } else {
+        cafeState = 1;
+    }
+    for (let i = 0; i < cafeMarkers.length; i++) {
+        cafeMarkers[i].setOpacity(cafeState)
+    }
+}
+document.getElementById("toggle_buses").addEventListener("click", toggleBuses);
+document.getElementById("toggle_shops").addEventListener("click", toggleShops);
+document.getElementById("toggle_cafes").addEventListener("click", toggleCafes);
 
 function offerDirections(e) {
 		popup
