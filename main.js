@@ -16,8 +16,7 @@ const college = new Polygon([
     [51.456276, -2.593059],
     [51.456426, -2.593186]
     ]).addTo(map)
-    .bindPopup('<a href="https://www.accesscreative.ac.uk/">ACC Bristol</a>')
-    .openPopup();
+    .bindPopup('<a href="https://www.accesscreative.ac.uk/">ACC Bristol</a>');
 
 const popup = new Popup();
 
@@ -39,19 +38,52 @@ const cafeIcon = new Icon({
     iconAnchor: [10, 10]
 });
 
-const busMarkers = [
-    new Marker([51.456636, -2.593548], {icon: busIcon}).addTo(map)
+let busMarkers = [
+
 ];
 
-const shopMarkers = [
-    new Marker([51.457159, -2.591314], {icon: shopIcon}).addTo(map),
-    new Marker([51.456876, -2.591473], {icon: shopIcon}).addTo(map),
-    new Marker([51.455381, -2.592198], {icon: shopIcon}).addTo(map)
+let shopMarkers = [
+    
 ];
 
-const cafeMarkers = [
-    new Marker([51.456971, -2.591168], {icon: cafeIcon}).addTo(map)
+let cafeMarkers = [
+
 ];
+
+async function loadLocations() {
+    let locs = await fetch("locations.json");
+    locs = await locs.json();
+
+    let buses = locs.buses;
+    let cafes = locs.cafes;
+    let shops = locs.shops;
+
+    for (let i = 0; i < buses.length; i++) {
+        busMarkers.push(
+            new Marker(
+                buses[i][0], {icon: busIcon}
+            ).bindPopup(buses[i][1]).addTo(map)
+        );
+    }
+
+    for (let i = 0; i < shops.length; i++) {
+        shopMarkers.push(
+            new Marker(
+                shops[i][0], {icon: shopIcon}
+            ).bindPopup(shops[i][1]).addTo(map)
+        );
+    }
+
+    for (let i = 0; i < cafes.length; i++) {
+        cafeMarkers.push(
+            new Marker(
+                cafes[i][0], {icon: cafeIcon}
+            ).bindPopup(cafes[i][1]).addTo(map)
+        );
+    }
+}
+
+loadLocations();
 
 let busState = 1;
 let shopState = 1;
