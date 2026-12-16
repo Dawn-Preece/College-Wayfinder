@@ -18,3 +18,24 @@ p {
     line-height: 18px;
     color: #1C1D1D;
 }
+
+button {
+    background-color: #845df4;
+    text-transform: uppercase;
+    font-family: "DMSans-Bold", Sans-serif;
+    color: #F9F9F9;
+    border-radius: 40px 40px 40px 40px;
+    padding: 10px 10px 10px 10px;
+    font-weight: 700;
+    text-align: center;
+    display: inline-block;
+    box-sizing: border-box;
+}
+
+.light-background {
+    background-color: #FFFFFF;
+}
+
+.dark-background {
+    background-color: #1C1D1D;
+}

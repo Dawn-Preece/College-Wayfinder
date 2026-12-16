@@ -17,7 +17,12 @@
     "cafes": [
         [[51.456979, -2.591165], "Hatter House Cafe&#769;<br>£1-10<br>8am-7pm Mon-Fri<br>9am-7pm Sat<br>9am-6pm Sun"],
         [[51.456901, -2.588681], "Caffe&#768; Nero<br>£1-10<br>7:30am-6:30pm Mon-Sat<br>8am-6pm Sun"],
-        [[51.456776, -2.592042], "Cafe&#769; Amore<br>£10-20<br>7am-5pm Mon-Fri<br>7am-6pm Sat<br>9am-5pm Sun"]
+        [[51.456776, -2.592042], "Cafe&#769; Amore<br>£10-20<br>7am-5pm Mon-Fri<br>7am-6pm Sat<br>9am-5pm Sun"],
+        [[51.458429, -2.589855], "Starbucks<br>£1-10<br>7am-7pm Mon-Fri<br>7:30am-7pm Sat<br>8:30am-6pm Sun"],
+        [[51.457813, -2.588085], "Costa Coffee<br>£1-10<br>7am-7pm Mon-Sat<br>7:30am-6pm Sun"]
+    ],
+    "food": [
+        [[51.457455, -2.590302], "Greggs<br>£1-10<br>6am-7pm Mon-Sat<br>6am-6pm Sun"]
     ],
     "green": [
         [

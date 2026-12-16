@@ -38,6 +38,12 @@ const cafeIcon = new Icon({
     iconAnchor: [10, 10]
 });
 
+const foodIcon = new Icon({
+    iconUrl: 'icons/food_icon.png',
+    iconSize: [19, 19],
+    iconAnchor: [10, 10]
+});
+
 let busMarkers = [
 
 ];
@@ -50,6 +56,10 @@ let cafeMarkers = [
 
 ];
 
+let foodMarkers = [
+
+];
+
 async function loadLocations() {
     let locs = await fetch("locations.json");
     locs = await locs.json();
@@ -57,6 +67,7 @@ async function loadLocations() {
     let buses = locs.buses;
     let cafes = locs.cafes;
     let shops = locs.shops;
+    let food = locs.food;
     let green = locs.green;
 
     for (let i = 0; i < buses.length; i++) {
@@ -83,6 +94,14 @@ async function loadLocations() {
         );
     }
 
+    for (let i = 0; i < food.length; i++) {
+        foodMarkers.push(
+            new Marker(
+                food[i][0], {icon: foodIcon}
+            ).bindPopup(food[i][1]).addTo(map)
+        );
+    }
+
     for (let i=0; i < green.length; i++) {
         new Polygon(
             green[i][0], {color: "green"}
@@ -95,6 +114,7 @@ loadLocations();
 let busState = 1;
 let shopState = 1;
 let cafeState = 1;
+let foodState = 1;
 
 function toggleBuses() {
     if (busState == 1) {
@@ -103,7 +123,7 @@ function toggleBuses() {
         busState = 1;
     }
     for (let i = 0; i < busMarkers.length; i++) {
-        busMarkers[i].setOpacity(busState)
+        busMarkers[i].setOpacity(busState);
     }
 }
 
@@ -114,7 +134,7 @@ function toggleShops() {
         shopState = 1;
     }
     for (let i = 0; i < shopMarkers.length; i++) {
-        shopMarkers[i].setOpacity(shopState)
+        shopMarkers[i].setOpacity(shopState);
     }
 }
 
@@ -125,12 +145,25 @@ function toggleCafes() {
         cafeState = 1;
     }
     for (let i = 0; i < cafeMarkers.length; i++) {
-        cafeMarkers[i].setOpacity(cafeState)
+        cafeMarkers[i].setOpacity(cafeState);
     }
 }
+
+function toggleFood() {
+    if (foodState == 1) {
+        foodState = 0;
+    } else {
+        foodState = 1;
+    }
+    for (let i = 0; i < foodMarkers.length; i++) {
+        foodMarkers[i].setOpacity(foodState);
+    }
+}
+
 document.getElementById("toggle_buses").addEventListener("click", toggleBuses);
 document.getElementById("toggle_shops").addEventListener("click", toggleShops);
 document.getElementById("toggle_cafes").addEventListener("click", toggleCafes);
+document.getElementById("toggle_food").addEventListener("click", toggleFood);
 
 function offerDirections(e) {
 		popup
