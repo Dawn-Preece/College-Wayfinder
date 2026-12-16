@@ -16,7 +16,7 @@ const college = new Polygon([
     [51.456276, -2.593059],
     [51.456426, -2.593186]
     ]).addTo(map)
-    .bindPopup("The college")
+    .bindPopup('<a href="https://www.accesscreative.ac.uk/">ACC Bristol</a>')
     .openPopup();
 
 const popup = new Popup();

@@ -1,0 +1,20 @@
+body {
+    line-height: 1.5;
+}
+
+h1 {
+    font-family: "Helvetica", Sans-serif;
+    font-size: 35px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.7px;
+    color: #1C1D1D;
+}
+
+p {
+    font-family: "DMSans-Regular", Sans-serif;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #1C1D1D;
+}
