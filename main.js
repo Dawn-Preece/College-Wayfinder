@@ -1,4 +1,4 @@
-import {LeafletMap, TileLayer, Marker, Circle, Polygon, Popup} from 'leaflet';
+import {LeafletMap, TileLayer, Marker, Circle, Polygon, Popup, Icon} from 'leaflet';
 
 const map = new LeafletMap('map').setView([51.4563359, -2.5931831], 15);
 
@@ -20,6 +20,34 @@ const college = new Polygon([
     .openPopup();
 
 const popup = new Popup();
+
+const testIcon = new Icon({
+    iconUrl: 'icons/bus_icon.png',
+    iconSize: [19, 19],
+    iconAnchor: [10, 10]
+});
+
+const busMarkers = [
+    new Marker([51.456636, -2.593548], {icon: testIcon}).addTo(map)
+];
+
+let busState = 1;
+
+function toggleBuses() {
+    if (busState == 1) {
+        busState = 0;
+        for (let i = 0; i < busMarkers.length; i++) {
+            busMarkers[i].setOpacity(0);
+        }
+    } else {
+        busState = 1;
+        for (let i = 0; i < busMarkers.length; i++) {
+            busMarkers[i].setOpacity(1);
+        }
+    }
+}
+
+document.getElementById("toggle_buses").addEventListener("click", toggleBuses)
 
 function offerDirections(e) {
 		popup
