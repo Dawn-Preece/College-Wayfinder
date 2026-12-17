@@ -139,13 +139,16 @@ function toggleBuses() {
         busState = 0;
         document.getElementById("toggle_buses").style.backgroundColor = "#7d4e9c";
         document.getElementById("toggle_buses").innerHTML = "show bus stops";
+        for (let i = 0; i < busMarkers.length; i++) {
+            busMarkers[i].removeFrom(map);
+        }
     } else {
         busState = 1;
         document.getElementById("toggle_buses").style.backgroundColor = "#845df4";
         document.getElementById("toggle_buses").innerHTML = "hide bus stops";
-    }
-    for (let i = 0; i < busMarkers.length; i++) {
-        busMarkers[i].setOpacity(busState);
+        for (let i = 0; i < busMarkers.length; i++) {
+            busMarkers[i].addTo(map);
+        }
     }
 }
 
@@ -154,13 +157,16 @@ function toggleShops() {
         shopState = 0;
         document.getElementById("toggle_shops").style.backgroundColor = "#7d4e9c";
         document.getElementById("toggle_shops").innerHTML = "show convenience stores";
+        for (let i = 0; i < shopMarkers.length; i++) {
+            shopMarkers[i].removeFrom(map);
+        }
     } else {
         shopState = 1;
         document.getElementById("toggle_shops").style.backgroundColor = "#845df4";
         document.getElementById("toggle_shops").innerHTML = "hide convenience stores";
-    }
-    for (let i = 0; i < shopMarkers.length; i++) {
-        shopMarkers[i].setOpacity(shopState);
+        for (let i = 0; i < shopMarkers.length; i++) {
+            shopMarkers[i].addTo(map);
+        }
     }
 }
 
@@ -169,13 +175,16 @@ function toggleCafes() {
         cafeState = 0;
         document.getElementById("toggle_cafes").style.backgroundColor = "#7d4e9c";
         document.getElementById("toggle_cafes").innerHTML = "show cafe&#769;s";
+        for (let i = 0; i < cafeMarkers.length; i++) {
+            cafeMarkers[i].removeFrom(map);
+        }
     } else {
         cafeState = 1;
         document.getElementById("toggle_cafes").style.backgroundColor = "#845df4";
         document.getElementById("toggle_cafes").innerHTML = "hide cafe&#769;s";
-    }
-    for (let i = 0; i < cafeMarkers.length; i++) {
-        cafeMarkers[i].setOpacity(cafeState);
+        for (let i = 0; i < cafeMarkers.length; i++) {
+            cafeMarkers[i].addTo(map);
+        }
     }
 }
 
@@ -184,13 +193,16 @@ function toggleFood() {
         foodState = 0;
         document.getElementById("toggle_food").style.backgroundColor = "#7d4e9c";
         document.getElementById("toggle_food").innerHTML = "show food shops";
+        for (let i = 0; i < foodMarkers.length; i++) {
+            foodMarkers[i].removeFrom(map);
+        }
     } else {
         foodState = 1;
         document.getElementById("toggle_food").style.backgroundColor = "#845df4";
         document.getElementById("toggle_food").innerHTML = "hide food shops";
-    }
-    for (let i = 0; i < foodMarkers.length; i++) {
-        foodMarkers[i].setOpacity(foodState);
+        for (let i = 0; i < foodMarkers.length; i++) {
+            foodMarkers[i].addTo(map);
+        }
     }
 }
 
@@ -199,13 +211,16 @@ function toggleMisc() {
         miscState = 0;
         document.getElementById("toggle_misc").style.backgroundColor = "#7d4e9c";
         document.getElementById("toggle_misc").innerHTML = "show other";
+        for (let i = 0; i < miscMarkers.length; i++) {
+            miscMarkers[i].removeFrom(map);
+        }
     } else {
         miscState = 1;
         document.getElementById("toggle_misc").style.backgroundColor = "#845df4";
         document.getElementById("toggle_misc").innerHTML = "hide other";
-    }
-    for (let i = 0; i < miscMarkers.length; i++) {
-        miscMarkers[i].setOpacity(miscState);
+        for (let i = 0; i < miscMarkers.length; i++) {
+            miscMarkers[i].addTo(map);
+        }
     }
 }
 
