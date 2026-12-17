@@ -6,7 +6,13 @@
         [[51.456797, -2.594617], "Rupert Street"],
         [[51.455469, -2.591567], "Wine Street"],
         [[51.455468, -2.591230], "Wine Street"],
-        [[51.456384, -2.592228], "Fairfax Street"]
+        [[51.456384, -2.592228], "Fairfax Street"],
+        [[51.458892, -2.591602], "The Haymarket (B7)"],
+        [[51.458669, -2.591307], "The Haymarket (B8)"],
+        [[51.458812, -2.591645], "The Haymarket (B9)"],
+        [[51.455366, -2.596238], "The Centre (C9)"],
+        [[51.455208, -2.596698], "The Certre (C11)"],
+        [[51.455950, -2.596328], "The Centre (C12)"]
     ],
     "shops": [
         [[51.456874, -2.591476], "Lidl<br>7am-10pm Mon-Sat<br>11am-5pm Sun"],
@@ -22,7 +28,12 @@
         [[51.457813, -2.588085], "Costa Coffee<br>£1-10<br>7am-7pm Mon-Sat<br>7:30am-6pm Sun"]
     ],
     "food": [
-        [[51.457455, -2.590302], "Greggs<br>£1-10<br>6am-7pm Mon-Sat<br>6am-6pm Sun"]
+        [[51.457455, -2.590302], "Greggs<br>£1-10<br>6am-7pm Mon-Sat<br>6am-6pm Sun"],
+        [[51.456294, -2.590430], "Greggs (inside)<br>£1-10<br>8:30am-6pm Mon-Sat<br>10am-5pm Sun"]
+    ],
+    "other": [
+        [[51.456264, -2.590763], "Waterstones<br>7am-9pm Mon-Sat<br>11am-5pm Sun", "icons/books_icon.png"],
+        [[51.457412, -2.589763], "Boots<br>8am-7pm Mon-Sat<br>11am-5pm Sun", "icons/meds_icon.png"]
     ],
     "green": [
         [

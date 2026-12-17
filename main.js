@@ -60,6 +60,10 @@ let foodMarkers = [
 
 ];
 
+let miscMarkers = [
+
+];
+
 async function loadLocations() {
     let locs = await fetch("locations.json");
     locs = await locs.json();
@@ -68,6 +72,7 @@ async function loadLocations() {
     let cafes = locs.cafes;
     let shops = locs.shops;
     let food = locs.food;
+    let misc = locs.other;
     let green = locs.green;
 
     for (let i = 0; i < buses.length; i++) {
@@ -102,6 +107,18 @@ async function loadLocations() {
         );
     }
 
+    for (let i = 0; i < misc.length; i++) {
+        miscMarkers.push(
+            new Marker(
+                misc[i][0], {icon: new Icon({
+                    iconUrl: misc[i][2],
+                    iconSize: [19, 19],
+                    iconAnchor: [10, 10]
+                })}
+            ).bindPopup(misc[i][1]).addTo(map)
+        );
+    }
+
     for (let i=0; i < green.length; i++) {
         new Polygon(
             green[i][0], {color: "green"}
@@ -115,12 +132,17 @@ let busState = 1;
 let shopState = 1;
 let cafeState = 1;
 let foodState = 1;
+let miscState = 1;
 
 function toggleBuses() {
     if (busState == 1) {
         busState = 0;
+        document.getElementById("toggle_buses").style.backgroundColor = "#7d4e9c";
+        document.getElementById("toggle_buses").innerHTML = "show bus stops";
     } else {
         busState = 1;
+        document.getElementById("toggle_buses").style.backgroundColor = "#845df4";
+        document.getElementById("toggle_buses").innerHTML = "hide bus stops";
     }
     for (let i = 0; i < busMarkers.length; i++) {
         busMarkers[i].setOpacity(busState);
@@ -130,8 +152,12 @@ function toggleBuses() {
 function toggleShops() {
     if (shopState == 1) {
         shopState = 0;
+        document.getElementById("toggle_shops").style.backgroundColor = "#7d4e9c";
+        document.getElementById("toggle_shops").innerHTML = "show convenience stores";
     } else {
         shopState = 1;
+        document.getElementById("toggle_shops").style.backgroundColor = "#845df4";
+        document.getElementById("toggle_shops").innerHTML = "hide convenience stores";
     }
     for (let i = 0; i < shopMarkers.length; i++) {
         shopMarkers[i].setOpacity(shopState);
@@ -141,8 +167,12 @@ function toggleShops() {
 function toggleCafes() {
     if (cafeState == 1) {
         cafeState = 0;
+        document.getElementById("toggle_cafes").style.backgroundColor = "#7d4e9c";
+        document.getElementById("toggle_cafes").innerHTML = "show cafe&#769;s";
     } else {
         cafeState = 1;
+        document.getElementById("toggle_cafes").style.backgroundColor = "#845df4";
+        document.getElementById("toggle_cafes").innerHTML = "hide cafe&#769;s";
     }
     for (let i = 0; i < cafeMarkers.length; i++) {
         cafeMarkers[i].setOpacity(cafeState);
@@ -152,11 +182,30 @@ function toggleCafes() {
 function toggleFood() {
     if (foodState == 1) {
         foodState = 0;
+        document.getElementById("toggle_food").style.backgroundColor = "#7d4e9c";
+        document.getElementById("toggle_food").innerHTML = "show food shops";
     } else {
         foodState = 1;
+        document.getElementById("toggle_food").style.backgroundColor = "#845df4";
+        document.getElementById("toggle_food").innerHTML = "hide food shops";
     }
     for (let i = 0; i < foodMarkers.length; i++) {
         foodMarkers[i].setOpacity(foodState);
+    }
+}
+
+function toggleMisc() {
+    if (miscState == 1) {
+        miscState = 0;
+        document.getElementById("toggle_misc").style.backgroundColor = "#7d4e9c";
+        document.getElementById("toggle_misc").innerHTML = "show other";
+    } else {
+        miscState = 1;
+        document.getElementById("toggle_misc").style.backgroundColor = "#845df4";
+        document.getElementById("toggle_misc").innerHTML = "hide other";
+    }
+    for (let i = 0; i < miscMarkers.length; i++) {
+        miscMarkers[i].setOpacity(miscState);
     }
 }
 
@@ -164,6 +213,7 @@ document.getElementById("toggle_buses").addEventListener("click", toggleBuses);
 document.getElementById("toggle_shops").addEventListener("click", toggleShops);
 document.getElementById("toggle_cafes").addEventListener("click", toggleCafes);
 document.getElementById("toggle_food").addEventListener("click", toggleFood);
+document.getElementById("toggle_misc").addEventListener("click", toggleMisc);
 
 function offerDirections(e) {
 		popup
