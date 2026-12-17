@@ -134,17 +134,21 @@ let cafeState = 1;
 let foodState = 1;
 let miscState = 1;
 
+const col_hidden = "#675b8b"
+const col_shown = "#845df4"
+
+
 function toggleBuses() {
     if (busState == 1) {
         busState = 0;
-        document.getElementById("toggle_buses").style.backgroundColor = "#7d4e9c";
+        document.getElementById("toggle_buses").style.backgroundColor = col_hidden;
         document.getElementById("toggle_buses").innerHTML = "show bus stops";
         for (let i = 0; i < busMarkers.length; i++) {
             busMarkers[i].removeFrom(map);
         }
     } else {
         busState = 1;
-        document.getElementById("toggle_buses").style.backgroundColor = "#845df4";
+        document.getElementById("toggle_buses").style.backgroundColor = col_shown;
         document.getElementById("toggle_buses").innerHTML = "hide bus stops";
         for (let i = 0; i < busMarkers.length; i++) {
             busMarkers[i].addTo(map);
@@ -155,14 +159,14 @@ function toggleBuses() {
 function toggleShops() {
     if (shopState == 1) {
         shopState = 0;
-        document.getElementById("toggle_shops").style.backgroundColor = "#7d4e9c";
+        document.getElementById("toggle_shops").style.backgroundColor = col_hidden;
         document.getElementById("toggle_shops").innerHTML = "show convenience stores";
         for (let i = 0; i < shopMarkers.length; i++) {
             shopMarkers[i].removeFrom(map);
         }
     } else {
         shopState = 1;
-        document.getElementById("toggle_shops").style.backgroundColor = "#845df4";
+        document.getElementById("toggle_shops").style.backgroundColor = col_shown;
         document.getElementById("toggle_shops").innerHTML = "hide convenience stores";
         for (let i = 0; i < shopMarkers.length; i++) {
             shopMarkers[i].addTo(map);
@@ -173,14 +177,14 @@ function toggleShops() {
 function toggleCafes() {
     if (cafeState == 1) {
         cafeState = 0;
-        document.getElementById("toggle_cafes").style.backgroundColor = "#7d4e9c";
+        document.getElementById("toggle_cafes").style.backgroundColor = col_hidden;
         document.getElementById("toggle_cafes").innerHTML = "show cafe&#769;s";
         for (let i = 0; i < cafeMarkers.length; i++) {
             cafeMarkers[i].removeFrom(map);
         }
     } else {
         cafeState = 1;
-        document.getElementById("toggle_cafes").style.backgroundColor = "#845df4";
+        document.getElementById("toggle_cafes").style.backgroundColor = col_shown;
         document.getElementById("toggle_cafes").innerHTML = "hide cafe&#769;s";
         for (let i = 0; i < cafeMarkers.length; i++) {
             cafeMarkers[i].addTo(map);
@@ -191,14 +195,14 @@ function toggleCafes() {
 function toggleFood() {
     if (foodState == 1) {
         foodState = 0;
-        document.getElementById("toggle_food").style.backgroundColor = "#7d4e9c";
+        document.getElementById("toggle_food").style.backgroundColor = col_hidden;
         document.getElementById("toggle_food").innerHTML = "show food shops";
         for (let i = 0; i < foodMarkers.length; i++) {
             foodMarkers[i].removeFrom(map);
         }
     } else {
         foodState = 1;
-        document.getElementById("toggle_food").style.backgroundColor = "#845df4";
+        document.getElementById("toggle_food").style.backgroundColor = col_shown;
         document.getElementById("toggle_food").innerHTML = "hide food shops";
         for (let i = 0; i < foodMarkers.length; i++) {
             foodMarkers[i].addTo(map);
@@ -209,14 +213,14 @@ function toggleFood() {
 function toggleMisc() {
     if (miscState == 1) {
         miscState = 0;
-        document.getElementById("toggle_misc").style.backgroundColor = "#7d4e9c";
+        document.getElementById("toggle_misc").style.backgroundColor = col_hidden;
         document.getElementById("toggle_misc").innerHTML = "show other";
         for (let i = 0; i < miscMarkers.length; i++) {
             miscMarkers[i].removeFrom(map);
         }
     } else {
         miscState = 1;
-        document.getElementById("toggle_misc").style.backgroundColor = "#845df4";
+        document.getElementById("toggle_misc").style.backgroundColor = col_shown;
         document.getElementById("toggle_misc").innerHTML = "hide other";
         for (let i = 0; i < miscMarkers.length; i++) {
             miscMarkers[i].addTo(map);
