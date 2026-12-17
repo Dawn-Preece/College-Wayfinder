@@ -25,15 +25,17 @@ button {
     font-family: "DMSans-Bold", Sans-serif;
     color: #F9F9F9;
     border-radius: 40px 40px 40px 40px;
-    padding: 10px 10px 10px 10px;
+    border-style: none;
+    padding: 10px;
     font-weight: 700;
     text-align: center;
     display: inline-block;
     box-sizing: border-box;
+    margin-bottom: 3px;
 }
 
 .light-background {
-    background-color: #FFFFFF;
+    background-color: #f0f0f0;
 }
 
 .dark-background {
